@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポップコーン注文画面</title>
+    <style>
+        /* ここにCSS（見た目の設定）を書きます */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 500px;
+            background: white;
+            margin: 0 auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            font-size: 20px;
+            color: #d35400; /* ポップコーンっぽいオレンジ色 */
+            margin-bottom: 20px;
+        }
+        .product-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .product-name {
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .product-price {
+            color: #e67e22;
+            font-size: 14px;
+        }
+        select {
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background-color: #2ecc71; /* LINEっぽい緑色 */
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(46, 204, 113, 0.2);
+        }
+        .submit-btn:hover {
+            background-color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🍿 ポップコーン注文フォーム</h1>
+        
+        <!-- 商品1 -->
+        <div class="product-card">
+            <div>
+                <div class="product-name">キャラメル味</div>
+                <div class="product-price">¥400 (税込)</div>
+            </div>
+            <div>
+                <select id="flavor-caramel">
+                    <option value="0">0個</option>
+                    <option value="1">1個</option>
+                    <option value="2">2個</option>
+                    <option value="3">3個</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 商品2 -->
+        <div class="product-card">
+            <div>
+                <div class="product-name">プレミアム塩味</div>
+                <div class="product-price">¥350 (税込)</div>
+            </div>
+            <div>
+                <select id="flavor-salt">
+                    <option value="0">0個</option>
+                    <option value="1">1個</option>
+                    <option value="2">2個</option>
+                    <option value="3">3個</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 注文ボタン -->
+        <button class="submit-btn" onclick="orderSubmit()">注文内容を確認する</button>
+    </div>
+
+    <script>
+        // ここにJavaScript（動き）を書きます
+        function orderSubmit() {
+            const caramel = document.getElementById('flavor-caramel').value;
+            const salt = document.getElementById('flavor-salt').value;
+            
+            alert(`ご注文内容：\nキャラメル味: ${caramel}個\n塩味: ${salt}個`);
+        }
+    </script>
+
+</body>
+</html>
